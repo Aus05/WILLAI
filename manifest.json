@@ -1,0 +1,10 @@
+{
+  "name": "AI Gold Signal Pro",
+  "short_name": "Gold Signal",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "description": "XAUUSD multi-timeframe signal dashboard prototype",
+  "icons": []
+}
