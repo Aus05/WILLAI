@@ -1,4 +1,4 @@
-const API_URL = https://willsignal.serverindon160.workers.dev/;
+const API_URL = https://willsignal.serverindon160.workers.dev/latest
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }
