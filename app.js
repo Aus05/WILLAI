@@ -114,6 +114,74 @@ function analyzeGold(data) {
 
     reason: "No clear trend"
 
-  };
+  };}// XAUUSD LIVE PRICE CONNECTION
+
+async function getGoldLivePrice() {
+
+  try {
+
+    const response = await fetch(
+
+      "https://biquote.io/api/XAUUSD?allowStale=false"
+
+    );
+
+    if (!response.ok) {
+
+      throw new Error("Price feed unavailable");
+
+    }
+
+    const data = await response.json();
+
+    if (!data.mid || data.stale) {
+
+      throw new Error("Market data is stale");
+
+    }
+
+    let box = document.getElementById("gold-live-price");
+
+    if (!box) {
+
+      box = document.createElement("div");
+
+      box.id = "gold-live-price";
+
+      box.style.cssText =
+
+        "padding:18px;margin:15px 0;background:#151515;color:#fff;border:1px solid #c9a227;border-radius:12px;font-size:16px;";
+
+      document.body.appendChild(box);
+
+    }
+
+    box.innerHTML = `
+
+      <h3>XAUUSD LIVE PRICE</h3>
+
+      <h1>${Number(data.mid).toFixed(2)}</h1>
+
+      <p>BID: ${data.bid}</p>
+
+      <p>ASK: ${data.ask}</p>
+
+      <p>Source: ${data.source}</p>
+
+      <p>Updated: ${data.timestamp}</p>
+
+      <p style="color:#00d68f">LIVE DATA RECEIVED</p>
+
+    `;
+
+  } catch (error) {
+
+    console.log("Gold feed error:", error);
+
+  }
 
 }
+
+getGoldLivePrice();
+
+setInterval(getGoldLivePrice, 5000);
